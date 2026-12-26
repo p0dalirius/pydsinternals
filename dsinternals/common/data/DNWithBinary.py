@@ -50,10 +50,10 @@ class DNWithBinary(object):
 
         numberOfColons = rawDNWithBinary.count(cls._StringFormatSeparator)
 
-        if numberOfColons != 3:
+        if numberOfColons < 3:
             raise InvalidNumberOfPartsInRawDNWithBinary("rawDNWithBinary should have exactly four parts separated by colons (:).")
 
-        _B, size, binaryPart, DistinguishedName = rawDNWithBinary.split(cls._StringFormatSeparator)
+        _B, size, binaryPart, DistinguishedName = rawDNWithBinary.split(cls._StringFormatSeparator, 3)
         size = int(size)
 
         if len(binaryPart) != size:
